@@ -5,114 +5,371 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0d3028">
 <title>NUR — Путь к свету</title>
+
 <style>
 :root{
- --green:#0d3028;--green2:#17483b;--gold:#c9a45c;
- --cream:#f7f3e9;--ink:#20352e;--muted:#738078;
- --card:rgba(255,255,255,.92);
+ --green:#0d3028;
+ --green2:#17483b;
+ --gold:#c9a45c;
+ --cream:#f7f3e9;
+ --ink:#20352e;
+ --muted:#53645b;
+ --card:rgba(255,255,255,.48);
 }
+
 *{box-sizing:border-box}
+
 body{
- margin:0;min-height:100vh;color:var(--ink);
+ margin:0;
+ min-height:100vh;
+ color:var(--ink);
  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
- background:var(--cream);
+ background:#e9e2d2;
 }
+
+/* ФОТО НА ФОНЕ ВСЕГО САЙТА */
 body:before{
- content:"";position:fixed;inset:0;z-index:-2;
+ content:"";
+ position:fixed;
+ inset:0;
+ z-index:-2;
  background-image:var(--family-bg,linear-gradient(135deg,#f7f3e9,#e9e2d2));
- background-size:cover;background-position:center;
+ background-size:cover;
+ background-position:center;
+ background-repeat:no-repeat;
 }
-.app{max-width:520px;min-height:100vh;margin:auto;padding-bottom:95px}
+
+/* Затемнение по выбору пользователя */
+body:after{
+ content:"";
+ position:fixed;
+ inset:0;
+ z-index:-1;
+ background:rgba(0,0,0,var(--veil,0));
+ pointer-events:none;
+}
+
+.app{
+ max-width:520px;
+ min-height:100vh;
+ margin:auto;
+ padding-bottom:100px;
+}
+
+/* ПРОЗРАЧНАЯ ШАПКА */
 header{
- padding:22px 20px;color:white;
- background:linear-gradient(135deg,#0b2b24,#1b5142);
+ padding:22px 20px;
+ color:white;
+ background:linear-gradient(
+  135deg,
+  rgba(11,43,36,.78),
+  rgba(27,81,66,.65)
+ );
  border-radius:0 0 28px 28px;
+ backdrop-filter:blur(5px);
+ -webkit-backdrop-filter:blur(5px);
+ border-bottom:1px solid rgba(255,255,255,.2);
 }
-.top{display:flex;justify-content:space-between;align-items:center}
-.brand{font:30px Georgia,serif;letter-spacing:5px;color:#f1d79f}
-.brand small{display:block;font:11px sans-serif;letter-spacing:2px;color:#d8dfd7}
+
+.top{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+}
+
+.brand{
+ font:30px Georgia,serif;
+ letter-spacing:5px;
+ color:#f1d79f;
+}
+
+.brand small{
+ display:block;
+ font:11px sans-serif;
+ letter-spacing:2px;
+ color:#e1e9e3;
+}
+
 .iconbtn{
- border:1px solid #ffffff55;background:#ffffff12;color:white;
- border-radius:14px;padding:10px 13px;font-size:19px;
+ border:1px solid rgba(255,255,255,.45);
+ background:rgba(255,255,255,.12);
+ color:white;
+ border-radius:14px;
+ padding:10px 13px;
+ font-size:19px;
 }
-.greeting{margin-top:22px;font-size:13px;color:#d9e3dc}
-.greeting h1{font:27px Georgia,serif;color:white;margin:7px 0}
-main{padding:18px 16px}
+
+.greeting{
+ margin-top:22px;
+ font-size:13px;
+ color:#f0f4ef;
+}
+
+.greeting h1{
+ font:27px Georgia,serif;
+ color:white;
+ margin:7px 0;
+}
+
+main{
+ padding:18px 16px;
+}
+
+/* ПРОЗРАЧНЫЕ СТЕКЛЯННЫЕ КАРТОЧКИ */
 .panel{
- background:var(--card);backdrop-filter:blur(10px);
- border:1px solid #e7e0d2;border-radius:22px;
- padding:18px;margin-bottom:14px;
- box-shadow:0 8px 24px #20352e0b;
+ background:rgba(255,255,255,.48);
+ backdrop-filter:blur(4px);
+ -webkit-backdrop-filter:blur(4px);
+ border:1px solid rgba(255,255,255,.58);
+ border-radius:22px;
+ padding:18px;
+ margin-bottom:14px;
+ box-shadow:0 8px 24px rgba(32,53,46,.08);
 }
-.panel h2{font:22px Georgia,serif;margin:0 0 12px;color:var(--green)}
+
+.panel h2{
+ font:22px Georgia,serif;
+ margin:0 0 12px;
+ color:var(--green);
+}
+
 .eyebrow{
- font-size:11px;letter-spacing:1.6px;text-transform:uppercase;
- color:#9b814b;font-weight:700;
+ font-size:11px;
+ letter-spacing:1.6px;
+ text-transform:uppercase;
+ color:#8c713c;
+ font-weight:700;
 }
-.ayah{font:27px/1.8 Georgia,serif;text-align:center;color:var(--green);margin:16px 0}
-.translation{text-align:center;line-height:1.6;font-size:14px}
-.reference{text-align:center;color:var(--muted);font-size:12px;margin-top:12px}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+
+.ayah{
+ font:27px/1.8 Georgia,serif;
+ text-align:center;
+ color:var(--green);
+ margin:16px 0;
+}
+
+.translation{
+ text-align:center;
+ line-height:1.6;
+ font-size:14px;
+}
+
+.reference{
+ text-align:center;
+ color:var(--muted);
+ font-size:12px;
+ margin-top:12px;
+}
+
+/* ПРОЗРАЧНЫЕ КНОПКИ-КАРТОЧКИ */
+.grid{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:11px;
+}
+
 .tile{
- background:var(--card);border:1px solid #e8e0d2;
- border-radius:18px;padding:17px 14px;min-height:105px;
- text-align:left;color:var(--ink);cursor:pointer;
+ background:rgba(255,255,255,.42);
+ backdrop-filter:blur(3px);
+ -webkit-backdrop-filter:blur(3px);
+ border:1px solid rgba(255,255,255,.58);
+ border-radius:18px;
+ padding:17px 14px;
+ min-height:105px;
+ text-align:left;
+ color:var(--ink);
+ cursor:pointer;
 }
-.tile span{display:block;font-size:25px;margin-bottom:10px}
+
+.tile span{
+ display:block;
+ font-size:25px;
+ margin-bottom:10px;
+}
+
 .tile b{font-size:14px}
-.tile small{display:block;color:var(--muted);margin-top:5px}
+
+.tile small{
+ display:block;
+ color:var(--muted);
+ margin-top:5px;
+}
+
 button{font-family:inherit}
+
 .action,.secondary{
- border-radius:14px;padding:13px 17px;font-weight:600;cursor:pointer;
+ border-radius:14px;
+ padding:13px 17px;
+ font-weight:600;
+ cursor:pointer;
 }
-.action{border:0;background:var(--green);color:white}
-.secondary{border:1px solid #d9cba9;background:#fffaf0;color:var(--green)}
-.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+
+.action{
+ border:0;
+ background:rgba(13,48,40,.92);
+ color:white;
+}
+
+.secondary{
+ border:1px solid rgba(217,203,169,.8);
+ background:rgba(255,250,240,.65);
+ color:var(--green);
+ backdrop-filter:blur(3px);
+ -webkit-backdrop-filter:blur(3px);
+}
+
+.row{
+ display:flex;
+ gap:10px;
+ align-items:center;
+ flex-wrap:wrap;
+}
+
 .lesson{
- padding:15px 0;border-bottom:1px solid #eee7da;
- display:flex;justify-content:space-between;align-items:center;gap:10px;
+ padding:15px 0;
+ border-bottom:1px solid rgba(255,255,255,.45);
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ gap:10px;
 }
+
 .lesson:last-child{border-bottom:0}
-.lesson p{margin:5px 0 0;color:var(--muted);font-size:13px}
-.step{line-height:1.7;margin:12px 0}
-.progress{height:9px;background:#e9e5da;border-radius:20px;overflow:hidden}
-.progress div{height:100%;width:0;background:var(--gold);transition:.3s}
+
+.lesson p{
+ margin:5px 0 0;
+ color:var(--muted);
+ font-size:13px;
+}
+
+.step{
+ line-height:1.7;
+ margin:12px 0;
+}
+
+.progress{
+ height:9px;
+ background:rgba(233,229,218,.65);
+ border-radius:20px;
+ overflow:hidden;
+}
+
+.progress div{
+ height:100%;
+ width:0;
+ background:var(--gold);
+ transition:.3s;
+}
+
+/* ПРОЗРАЧНОЕ НИЖНЕЕ МЕНЮ */
 .nav{
- position:fixed;bottom:0;left:50%;transform:translateX(-50%);
- width:min(520px,100%);display:flex;justify-content:space-around;
+ position:fixed;
+ bottom:0;
+ left:50%;
+ transform:translateX(-50%);
+ width:min(520px,100%);
+ display:flex;
+ justify-content:space-around;
  padding:10px 4px calc(10px + env(safe-area-inset-bottom));
- background:#fffdf7ed;border-top:1px solid #e7e0d2;
- backdrop-filter:blur(15px);z-index:10;
+ background:rgba(255,253,247,.62);
+ border-top:1px solid rgba(255,255,255,.5);
+ backdrop-filter:blur(8px);
+ -webkit-backdrop-filter:blur(8px);
+ z-index:10;
 }
-.nav button{background:none;border:0;color:#829087;font-size:10px;min-width:55px;cursor:pointer}
-.nav button span{display:block;font-size:21px;margin-bottom:4px}
-.nav button.active{color:var(--green);font-weight:700}
+
+.nav button{
+ background:none;
+ border:0;
+ color:#53645b;
+ font-size:10px;
+ min-width:55px;
+ cursor:pointer;
+}
+
+.nav button span{
+ display:block;
+ font-size:21px;
+ margin-bottom:4px;
+}
+
+.nav button.active{
+ color:var(--green);
+ font-weight:700;
+}
+
 input,select{
- width:100%;padding:13px;border:1px solid #ddd4c2;
- border-radius:12px;background:white;margin:7px 0 13px;font:15px sans-serif;
+ width:100%;
+ padding:13px;
+ border:1px solid rgba(221,212,194,.85);
+ border-radius:12px;
+ background:rgba(255,255,255,.72);
+ margin:7px 0 13px;
+ font:15px sans-serif;
+ color:var(--ink);
 }
+
 .hidden{display:none!important}
+
 .reminder{
- position:fixed;inset:0;background:#071b16a8;z-index:20;
- display:flex;align-items:center;justify-content:center;padding:25px;
+ position:fixed;
+ inset:0;
+ background:rgba(7,27,22,.65);
+ z-index:20;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ padding:25px;
 }
+
 .reminder-box{
- background:#fffaf0;border-radius:24px;padding:25px;
- max-width:340px;text-align:center;
+ background:rgba(255,250,240,.94);
+ backdrop-filter:blur(8px);
+ -webkit-backdrop-filter:blur(8px);
+ border-radius:24px;
+ padding:25px;
+ max-width:340px;
+ text-align:center;
 }
-.reminder-box h2{font:25px Georgia,serif;color:var(--green)}
-.muted{color:var(--muted);font-size:13px;line-height:1.6}
-.arabic{font:28px/1.9 Georgia,serif;text-align:center;color:var(--green);direction:rtl}
+
+.reminder-box h2{
+ font:25px Georgia,serif;
+ color:var(--green);
+}
+
+.muted{
+ color:var(--muted);
+ font-size:13px;
+ line-height:1.6;
+}
+
+.arabic{
+ font:28px/1.9 Georgia,serif;
+ text-align:center;
+ color:var(--green);
+ direction:rtl;
+}
+
+hr{
+ border:0;
+ border-top:1px solid rgba(255,255,255,.5);
+ margin:18px 0;
+}
 </style>
 </head>
+
 <body>
 <div class="app">
 
 <header>
  <div class="top">
-  <div class="brand">NUR<small>ПУТЬ К СВЕТУ</small></div>
+  <div class="brand">
+   NUR
+   <small>ПУТЬ К СВЕТУ</small>
+  </div>
   <button class="iconbtn" onclick="showPage('profile')">⚙</button>
  </div>
+
  <div class="greeting">
   <div id="today"></div>
   <h1>Ассаляму алейкум</h1>
@@ -126,23 +383,48 @@ input,select{
  <div class="panel">
   <div class="eyebrow">Аят дня</div>
   <div class="ayah">فَإِنَّ مَعَ الْعُسْرِ يُسْرًا</div>
-  <div class="translation">«Воистину, за каждой тягостью наступает облегчение».</div>
+  <div class="translation">
+   «Воистину, за каждой тягостью наступает облегчение».
+  </div>
   <div class="reference">Коран · Аш-Шарх, 94:5</div>
  </div>
 
  <div class="panel">
   <div class="eyebrow">Твой путь</div>
   <h2>Изучай намаз шаг за шагом</h2>
-  <div class="progress"><div id="progressBar"></div></div>
+  <div class="progress">
+   <div id="progressBar"></div>
+  </div>
   <p class="muted" id="progressText">Пройдено уроков: 0 из 6</p>
-  <button class="action" onclick="showPage('learn')">Продолжить обучение</button>
+  <button class="action" onclick="showPage('learn')">
+   Продолжить обучение
+  </button>
  </div>
 
  <div class="grid">
-  <button class="tile" onclick="showPage('wudu')"><span>💧</span><b>Омовение</b><small>Как делать тахарат</small></button>
-  <button class="tile" onclick="showPage('learn')"><span>🕌</span><b>Намаз</b><small>Обучение с нуля</small></button>
-  <button class="tile" onclick="showPage('quran')"><span>📖</span><b>Коран и дуа</b><small>Суры и молитвы</small></button>
-  <button class="tile" onclick="showPage('times')"><span>🌙</span><b>Время намазов</b><small>Расписание на день</small></button>
+  <button class="tile" onclick="showPage('wudu')">
+   <span>💧</span>
+   <b>Омовение</b>
+   <small>Как делать тахарат</small>
+  </button>
+
+  <button class="tile" onclick="showPage('learn')">
+   <span>🕌</span>
+   <b>Намаз</b>
+   <small>Обучение с нуля</small>
+  </button>
+
+  <button class="tile" onclick="showPage('quran')">
+   <span>📖</span>
+   <b>Коран и дуа</b>
+   <small>Суры и молитвы</small>
+  </button>
+
+  <button class="tile" onclick="showPage('times')">
+   <span>🌙</span>
+   <b>Время намазов</b>
+   <small>Расписание на день</small>
+  </button>
  </div>
 </section>
 
@@ -157,10 +439,14 @@ input,select{
 
 <section id="lessonDetail" class="hidden">
  <div class="panel">
-  <button class="secondary" onclick="showPage('learn')">← Все уроки</button>
+  <button class="secondary" onclick="showPage('learn')">
+   ← Все уроки
+  </button>
   <h2 id="lessonTitle"></h2>
   <div id="lessonBody"></div>
-  <button class="action" id="completeLesson">Отметить урок завершённым</button>
+  <button class="action" id="completeLesson">
+   Отметить урок завершённым
+  </button>
  </div>
 </section>
 
@@ -168,7 +454,10 @@ input,select{
  <div class="panel">
   <div class="eyebrow">Практическое руководство</div>
   <h2>Как совершать омовение</h2>
-  <p class="muted">Общий порядок омовения. Детали могут различаться в зависимости от мазхаба; изучай их по надёжным источникам и с учителем.</p>
+  <p class="muted">
+   Общий порядок омовения. Детали могут различаться в зависимости от мазхаба.
+   Изучай их по надёжным источникам и с учителем.
+  </p>
   <div id="wuduSteps"></div>
  </div>
 </section>
@@ -177,11 +466,28 @@ input,select{
  <div class="panel">
   <div class="eyebrow">Для изучения</div>
   <h2>Короткие суры и дуа</h2>
-  <div class="lesson"><div><b>Аль-Фатиха</b><p>Открывающая сура</p></div><button class="secondary" onclick="openSurah('fatiha')">Открыть</button></div>
-  <div class="lesson"><div><b>Аль-Ихляс</b><p>Искренность</p></div><button class="secondary" onclick="openSurah('ikhlas')">Открыть</button></div>
-  <div class="lesson"><div><b>Ан-Нас</b><p>Люди</p></div><button class="secondary" onclick="openSurah('nas')">Открыть</button></div>
+
+  <div class="lesson">
+   <div><b>Аль-Фатиха</b><p>Открывающая сура</p></div>
+   <button class="secondary" onclick="openSurah('fatiha')">Открыть</button>
+  </div>
+
+  <div class="lesson">
+   <div><b>Аль-Ихляс</b><p>Искренность</p></div>
+   <button class="secondary" onclick="openSurah('ikhlas')">Открыть</button>
+  </div>
+
+  <div class="lesson">
+   <div><b>Ан-Нас</b><p>Люди</p></div>
+   <button class="secondary" onclick="openSurah('nas')">Открыть</button>
+  </div>
+
   <div id="surahText"></div>
-  <p class="muted">Для полного текста и правильного произношения используй проверенный мусхаф и чтение квалифицированного чтеца.</p>
+
+  <p class="muted">
+   Для полного текста и правильного произношения используй проверенный мусхаф
+   и чтение квалифицированного чтеца.
+  </p>
  </div>
 </section>
 
@@ -194,7 +500,9 @@ input,select{
   <button class="action" onclick="loadTimes()">Обновить расписание</button>
   <p class="muted" id="timesStatus">Загрузи расписание для выбранного города.</p>
   <div id="timesList"></div>
-  <p class="muted">Сверяй расписание с местной мечетью и принятой методикой расчёта.</p>
+  <p class="muted">
+   Сверяй расписание с местной мечетью и принятой методикой расчёта.
+  </p>
  </div>
 </section>
 
@@ -202,10 +510,14 @@ input,select{
  <div class="panel">
   <div class="eyebrow">Твой результат</div>
   <h2>Прогресс обучения</h2>
-  <div class="progress"><div id="progressBar2"></div></div>
+  <div class="progress">
+   <div id="progressBar2"></div>
+  </div>
   <h2 id="progressCount">0 / 6</h2>
   <p class="muted">Завершённые уроки сохраняются на этом устройстве.</p>
-  <button class="secondary" onclick="showPage('learn')">Перейти к урокам</button>
+  <button class="secondary" onclick="showPage('learn')">
+   Перейти к урокам
+  </button>
  </div>
 </section>
 
@@ -213,38 +525,60 @@ input,select{
  <div class="panel">
   <div class="eyebrow">Персонализация</div>
   <h2>Мой NUR</h2>
-  <p class="muted">Добавь фотографию близких. Она будет отображаться фоном на всех экранах этого сайта на данном устройстве.</p>
+
+  <p class="muted">
+   Добавь фотографию близких. Она будет отображаться фоном на всех экранах сайта.
+  </p>
+
   <label>Выбрать фото из галереи</label>
   <input type="file" id="photoInput" accept="image/*">
+
   <div class="row">
    <button class="secondary" onclick="removePhoto()">Убрать фото</button>
    <button class="secondary" onclick="toggleReminder()">Вкл./выкл. напоминание</button>
   </div>
+
   <label>Текст напоминания</label>
   <select id="reminderText">
    <option>Пусть Аллах оберегает моих близких</option>
    <option>Не забывай делать дуа за свою семью</option>
    <option>Береги своих родителей и радуй их</option>
   </select>
+
   <label>Затемнение фона</label>
   <select id="veil">
    <option value="0">Без затемнения</option>
    <option value=".12">Лёгкое затемнение</option>
    <option value=".25">Среднее затемнение</option>
   </select>
-  <p class="muted">Фото сохраняется локально в браузере устройства и не отправляется на сервер. Очистка данных браузера может удалить фото.</p>
+
+  <p class="muted">
+   Фото сохраняется локально в браузере устройства и не отправляется на сервер.
+   Очистка данных браузера может удалить фото.
+  </p>
  </div>
 </section>
 
 </main>
 
 <nav class="nav">
- <button class="active" data-page="home" onclick="showPage('home')"><span>⌂</span>Главная</button>
- <button data-page="learn" onclick="showPage('learn')"><span>📚</span>Учёба</button>
- <button data-page="quran" onclick="showPage('quran')"><span>📖</span>Коран</button>
- <button data-page="times" onclick="showPage('times')"><span>🕰</span>Время</button>
- <button data-page="progress" onclick="showPage('progress')"><span>✦</span>Прогресс</button>
+ <button class="active" data-page="home" onclick="showPage('home')">
+  <span>⌂</span>Главная
+ </button>
+ <button data-page="learn" onclick="showPage('learn')">
+  <span>📚</span>Учёба
+ </button>
+ <button data-page="quran" onclick="showPage('quran')">
+  <span>📖</span>Коран
+ </button>
+ <button data-page="times" onclick="showPage('times')">
+  <span>🕰</span>Время
+ </button>
+ <button data-page="progress" onclick="showPage('progress')">
+  <span>✦</span>Прогресс
+ </button>
 </nav>
+
 </div>
 
 <div id="reminderModal" class="reminder hidden">
@@ -268,102 +602,200 @@ const lessonData=[
 
 let completed=JSON.parse(localStorage.getItem("nur_completed")||"[]");
 let currentLesson=0;
-const pages=["home","learn","lessonDetail","wudu","quran","times","progress","profile"];
+
+const pages=[
+ "home","learn","lessonDetail","wudu",
+ "quran","times","progress","profile"
+];
 
 function showPage(page){
- pages.forEach(p=>document.getElementById(p).classList.toggle("hidden",p!==page));
- document.querySelectorAll(".nav button").forEach(b=>b.classList.toggle("active",b.dataset.page===page));
+ pages.forEach(p=>{
+  document.getElementById(p).classList.toggle("hidden",p!==page);
+ });
+
+ document.querySelectorAll(".nav button").forEach(b=>{
+  b.classList.toggle("active",b.dataset.page===page);
+ });
+
  if(page==="progress")updateProgress();
+
  window.scrollTo({top:0,behavior:"smooth"});
 }
 
 function renderLessons(){
- document.getElementById("lessons").innerHTML=lessonData.map((l,i)=>`
+ document.getElementById("lessons").innerHTML=
+ lessonData.map((l,i)=>`
   <div class="lesson">
-   <div><b>${i+1}. ${l[0]}</b><p>${completed.includes(i)?"✓ Завершено":"Урок для начинающих"}</p></div>
-   <button class="secondary" onclick="openLesson(${i})">${completed.includes(i)?"Повторить":"Изучить"}</button>
-  </div>`).join("");
+   <div>
+    <b>${i+1}. ${l[0]}</b>
+    <p>${completed.includes(i)?"✓ Завершено":"Урок для начинающих"}</p>
+   </div>
+   <button class="secondary" onclick="openLesson(${i})">
+    ${completed.includes(i)?"Повторить":"Изучить"}
+   </button>
+  </div>
+ `).join("");
 }
 
 function openLesson(i){
  currentLesson=i;
+
  document.getElementById("lessonTitle").textContent=lessonData[i][0];
+
  document.getElementById("lessonBody").innerHTML=`
   <p class="step">${lessonData[i][1]}</p>
-  <p class="muted">Это вводный учебный материал. Подробные тексты, произношение и практические действия изучай по проверенным религиозным источникам и с наставником.</p>`;
- document.getElementById("completeLesson").textContent=completed.includes(i)?"Урок уже завершён":"Отметить урок завершённым";
+  <p class="muted">
+   Это вводный учебный материал. Подробные тексты, произношение и практические
+   действия изучай по проверенным религиозным источникам и с наставником.
+  </p>
+ `;
+
+ document.getElementById("completeLesson").textContent=
+ completed.includes(i)?"Урок уже завершён":"Отметить урок завершённым";
+
  showPage("lessonDetail");
 }
 
 document.getElementById("completeLesson").onclick=()=>{
- if(!completed.includes(currentLesson))completed.push(currentLesson);
+ if(!completed.includes(currentLesson)){
+  completed.push(currentLesson);
+ }
+
  localStorage.setItem("nur_completed",JSON.stringify(completed));
- updateProgress();renderLessons();openLesson(currentLesson);
+
+ updateProgress();
+ renderLessons();
+ openLesson(currentLesson);
 };
 
 function updateProgress(){
  const pct=completed.length/lessonData.length*100;
+
  document.getElementById("progressBar").style.width=pct+"%";
  document.getElementById("progressBar2").style.width=pct+"%";
- document.getElementById("progressText").textContent=`Пройдено уроков: ${completed.length} из ${lessonData.length}`;
- document.getElementById("progressCount").textContent=`${completed.length} / ${lessonData.length}`;
+
+ document.getElementById("progressText").textContent=
+ `Пройдено уроков: ${completed.length} из ${lessonData.length}`;
+
+ document.getElementById("progressCount").textContent=
+ `${completed.length} / ${lessonData.length}`;
 }
 
 const wuduSteps=[
-"1. Намерение — подготовиться к омовению.",
-"2. Произнеси «Бисмиллях».",
-"3. Вымой кисти рук.",
-"4. Прополощи рот и промой нос.",
-"5. Вымой лицо.",
-"6. Вымой руки до локтей, начиная с правой.",
-"7. Протри голову.",
-"8. Протри уши.",
-"9. Вымой ноги до щиколоток, начиная с правой."
+ "1. Намерение — подготовиться к омовению.",
+ "2. Произнеси «Бисмиллях».",
+ "3. Вымой кисти рук.",
+ "4. Прополощи рот и промой нос.",
+ "5. Вымой лицо.",
+ "6. Вымой руки до локтей, начиная с правой.",
+ "7. Протри голову.",
+ "8. Протри уши.",
+ "9. Вымой ноги до щиколоток, начиная с правой."
 ];
-document.getElementById("wuduSteps").innerHTML=wuduSteps.map(x=>`<div class="step">${x}</div>`).join("");
+
+document.getElementById("wuduSteps").innerHTML=
+ wuduSteps.map(x=>`<div class="step">${x}</div>`).join("");
 
 function openSurah(name){
  const surahs={
-  fatiha:["الْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ","Аль-Фатиха — первая сура Корана. Здесь приведён лишь фрагмент."],
-  ikhlas:["قُلْ هُوَ اللَّهُ أَحَدٌ","Скажи: Он — Аллах Единый."],
-  nas:["قُلْ أَعُوذُ بِرَبِّ النَّاسِ","Скажи: прибегаю к защите Господа людей."]
+  fatiha:[
+   "الْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ",
+   "Аль-Фатиха — первая сура Корана. Здесь приведён лишь фрагмент."
+  ],
+  ikhlas:[
+   "قُلْ هُوَ اللَّهُ أَحَدٌ",
+   "Скажи: Он — Аллах Единый."
+  ],
+  nas:[
+   "قُلْ أَعُوذُ بِرَبِّ النَّاسِ",
+   "Скажи: прибегаю к защите Господа людей."
+  ]
  };
- document.getElementById("surahText").innerHTML=`<hr><div class="arabic">${surahs[name][0]}</div><p class="translation">${surahs[name][1]}</p>`;
+
+ document.getElementById("surahText").innerHTML=`
+  <hr>
+  <div class="arabic">${surahs[name][0]}</div>
+  <p class="translation">${surahs[name][1]}</p>
+ `;
 }
 
 async function loadTimes(){
  const city=document.getElementById("city").value.trim();
+
  if(!city)return;
+
  const status=document.getElementById("timesStatus");
  status.textContent="Загружаю расписание…";
+
  try{
-  const geo=await fetch("https://nominatim.openstreetmap.org/search?format=json&limit=1&q="+encodeURIComponent(city));
+  const geo=await fetch(
+   "https://nominatim.openstreetmap.org/search?format=json&limit=1&q="+
+   encodeURIComponent(city)
+  );
+
   const places=await geo.json();
+
   if(!places.length)throw new Error("Город не найден");
+
   const {lat,lon}=places[0];
   const date=new Date();
-  const url=`https://api.aladhan.com/v1/timings/${date.getDate()}-${date.getMonth()+1}-${date.getFullYear()}?latitude=${lat}&longitude=${lon}&method=3`;
+
+  const url=
+   `https://api.aladhan.com/v1/timings/${date.getDate()}-${date.getMonth()+1}-${date.getFullYear()}?latitude=${lat}&longitude=${lon}&method=3`;
+
   const response=await fetch(url);
   const data=await response.json();
+
   if(data.code!==200)throw new Error("Нет расписания");
+
   const t=data.data.timings;
-  const names=[["Фаджр",t.Fajr],["Восход",t.Sunrise],["Зухр",t.Dhuhr],["Аср",t.Asr],["Магриб",t.Maghrib],["Иша",t.Isha]];
-  document.getElementById("timesList").innerHTML=names.map(x=>`<div class="lesson"><b>${x[0]}</b><strong>${x[1]}</strong></div>`).join("");
-  status.textContent=`Расписание для ${city}. Дата: ${date.toLocaleDateString("ru-RU")}`;
+
+  const names=[
+   ["Фаджр",t.Fajr],
+   ["Восход",t.Sunrise],
+   ["Зухр",t.Dhuhr],
+   ["Аср",t.Asr],
+   ["Магриб",t.Maghrib],
+   ["Иша",t.Isha]
+  ];
+
+  document.getElementById("timesList").innerHTML=
+   names.map(x=>`
+    <div class="lesson">
+     <b>${x[0]}</b>
+     <strong>${x[1]}</strong>
+    </div>
+   `).join("");
+
+  status.textContent=
+   `Расписание для ${city}. Дата: ${date.toLocaleDateString("ru-RU")}`;
+
  }catch(e){
-  status.textContent="Не удалось загрузить время. Проверь город и подключение к интернету.";
+  status.textContent=
+   "Не удалось загрузить время. Проверь город и подключение к интернету.";
  }
 }
 
+/* ФОТО БЛИЗКИХ */
 function applyPhoto(data){
- document.body.style.setProperty("--family-bg",`url("${data}")`);
+ document.body.style.setProperty(
+  "--family-bg",
+  `url("${data}")`
+ );
 }
 
 document.getElementById("photoInput").addEventListener("change",e=>{
  const file=e.target.files[0];
+
  if(!file)return;
- if(file.size>4*1024*1024){alert("Выбери фото размером до 4 МБ.");return;}
+
+ if(file.size>4*1024*1024){
+  alert("Выбери фото размером до 4 МБ.");
+  return;
+ }
+
  const reader=new FileReader();
+
  reader.onload=()=>{
   try{
    localStorage.setItem("nur_family_photo",reader.result);
@@ -372,6 +804,7 @@ document.getElementById("photoInput").addEventListener("change",e=>{
    alert("Не удалось сохранить фото. Попробуй изображение меньшего размера.");
   }
  };
+
  reader.readAsDataURL(file);
 });
 
@@ -381,14 +814,19 @@ function removePhoto(){
  document.getElementById("photoInput").value="";
 }
 
+/* ЗАТЕМНЕНИЕ */
 document.getElementById("veil").addEventListener("change",e=>{
  document.body.style.setProperty("--veil",e.target.value);
  localStorage.setItem("nur_veil",e.target.value);
 });
 
+/* НАПОМИНАНИЯ */
 function toggleReminder(){
- const enabled=localStorage.getItem("nur_reminder_enabled")!=="false";
+ const enabled=
+  localStorage.getItem("nur_reminder_enabled")!=="false";
+
  localStorage.setItem("nur_reminder_enabled",String(!enabled));
+
  alert(!enabled?"Напоминание включено.":"Напоминание выключено.");
 }
 
@@ -400,31 +838,45 @@ document.getElementById("reminderText").addEventListener("change",e=>{
  localStorage.setItem("nur_reminder_text",e.target.value);
 });
 
-document.getElementById("today").textContent=new Date().toLocaleDateString("ru-RU",{
- weekday:"long",day:"numeric",month:"long"
+/* ДАТА */
+document.getElementById("today").textContent=
+ new Date().toLocaleDateString("ru-RU",{
+  weekday:"long",
+  day:"numeric",
+  month:"long"
 });
 
+/* ВОССТАНОВЛЕНИЕ НАСТРОЕК */
 const savedPhoto=localStorage.getItem("nur_family_photo");
+
 if(savedPhoto)applyPhoto(savedPhoto);
 
 const savedVeil=localStorage.getItem("nur_veil");
+
 if(savedVeil!==null){
  document.getElementById("veil").value=savedVeil;
  document.body.style.setProperty("--veil",savedVeil);
 }
 
 const savedReminder=localStorage.getItem("nur_reminder_text");
-if(savedReminder)document.getElementById("reminderText").value=savedReminder;
+
+if(savedReminder){
+ document.getElementById("reminderText").value=savedReminder;
+}
 
 renderLessons();
 updateProgress();
 
+/* НАПОМИНАНИЕ ПРИ ОТКРЫТИИ */
 if(localStorage.getItem("nur_reminder_enabled")!=="false"){
  document.getElementById("reminderMessage").textContent=
-  localStorage.getItem("nur_reminder_text")||"Пусть Аллах оберегает моих близких";
+  localStorage.getItem("nur_reminder_text")||
+  "Пусть Аллах оберегает моих близких";
+
  document.getElementById("reminderModal").classList.remove("hidden");
 }
 
+/* ПЕРВИЧНАЯ ЗАГРУЗКА ВРЕМЕНИ */
 loadTimes();
 </script>
 </body>
